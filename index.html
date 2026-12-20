@@ -35,73 +35,480 @@
   "inLanguage": ["zh-Hant", "en"]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
 <style>
-  :root{--teal:#2b5e59;--orange:#ee8139;--paper:#f6f3ec;--ink:#1f2f2d}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--teal);color:#fff;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.8}
-  main{max-width:36rem;padding:2.5rem 1.5rem;text-align:center}
-  img{width:112px;height:112px;border-radius:18px}
-  h1{font-size:1.6rem;margin:1.2rem 0 1rem;letter-spacing:.04em;text-wrap:balance}
-  p{margin:.4rem 0 1.6rem;opacity:.92}
-  .go{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:.7rem 1.6rem;border-radius:999px}
-  .go:hover,.go:focus{background:#f39a5f;color:var(--ink)}
-  nav{margin-top:1.6rem;font-size:.95rem}
-  nav a{color:#fff;display:inline-block;margin:0 .6rem}
-  .langsw{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));display:flex;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;font-size:.88rem}
-  .langsw button{font:inherit;color:#fff;background:transparent;border:0;padding:.3rem .9rem;cursor:pointer;line-height:1.5}
-  .langsw button[aria-pressed="true"]{background:#fff;color:var(--teal);font-weight:700}
-  .langsw button:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
-  body[data-lang="en"] .zh{display:none}
-  body:not([data-lang="en"]) .en{display:none}
+:root{--green:#2a5753;--ink:#14302c;--orange:#ed8839;--paper:#f6f3ec}
+*{box-sizing:border-box}
+html,body{margin:0;background:#1b3a36;color:#fff}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="langsw" role="group" aria-label="語言 / Language">
-  <button type="button" data-set="zh" aria-pressed="true">中文</button>
-  <button type="button" data-set="en" aria-pressed="false">English</button>
+<div id="unified-seam-home" data-lang="zh" data-opt="1">
+<style>
+#unified-seam-home *{box-sizing:border-box}
+#unified-seam-home .stage{height:clamp(620px,100svh,860px);position:relative;overflow:hidden;isolation:isolate;color:#fff;background:#2a5753;--count:22;--sw:34px;touch-action:pan-y}
+#unified-seam-home .underlay{position:absolute;inset:0;background:#ed8839}
+#unified-seam-home .word-area{appearance:none;position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;background:transparent;border:0;padding:0;color:#234b46;text-align:left;touch-action:pan-y;cursor:pointer;font-family:inherit}
+#unified-seam-home .word{display:flex;align-items:flex-start;gap:5px;white-space:nowrap}
+#unified-seam-home .zh{font-size:var(--zh);font-weight:300;letter-spacing:.12em;line-height:1.1;writing-mode:vertical-rl}
+#unified-seam-home .en{font:300 var(--en)/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;writing-mode:vertical-rl;text-orientation:mixed}
+#unified-seam-home .large{--zh:clamp(33px,5.7vw,57px);--en:clamp(15px,2vw,20px)}
+#unified-seam-home .small{--zh:clamp(13px,2vw,20px);--en:clamp(11px,1.35vw,14px)}
+#unified-seam-home .surface{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+#unified-seam-home .layout{position:absolute;top:148px;left:0;width:100%;z-index:3;display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));justify-items:center;align-items:start;pointer-events:none}
+#unified-seam-home .layout>*{grid-row:1}
+#unified-seam-home .brand{position:relative;height:60px;width:60px;pointer-events:none;overflow:hidden;border-radius:13px}
+#unified-seam-home .brand img{display:block;width:100%;height:100%;transform:scale(1.7)}
+#unified-seam-home h2,#unified-seam-home .subtitle,#unified-seam-home p,#unified-seam-home .enter,#unified-seam-home .nav-item,#unified-seam-home .lang button{writing-mode:vertical-rl;text-orientation:mixed}
+#unified-seam-home h2{font-size:clamp(19px,2.6vw,27px);font-weight:400;letter-spacing:.12em;margin:0;line-height:1;white-space:nowrap}
+#unified-seam-home .subtitle{font:300 14px/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;white-space:nowrap;color:#e1e6dc;margin-top:2px}
+#unified-seam-home p{height:335px;width:calc(var(--sw)*3);font-size:13px;line-height:var(--sw);margin:0;letter-spacing:.025em;color:#f7f6ed;text-align:start}
+#unified-seam-home .enter{display:flex;align-items:center;justify-content:center;background:#ed8839;color:#fff;border-radius:15px;padding:15px 7px;min-width:28px;white-space:nowrap;text-decoration:none;pointer-events:auto;font-size:13px;letter-spacing:.07em}
+#unified-seam-home .enter:hover{background:#ff9b49}
+#unified-seam-home .nav-item{font-size:15px;letter-spacing:.13em;text-decoration:underline;text-underline-offset:4px;line-height:1.15;white-space:nowrap;color:#fff;pointer-events:auto}
+#unified-seam-home .lang{position:absolute;top:14px;right:14px;z-index:5;display:flex;overflow:hidden;border:1px solid #d5e0d596;border-radius:25px;background:#2a5753}
+#unified-seam-home .lang button{background:none;color:#fff;border:0;font-size:13px;padding:9px 8px;min-width:34px;min-height:64px;cursor:pointer;font-family:inherit}
+#unified-seam-home .lang button[aria-pressed="true"]{background:#fff;color:#2a5753}
+#unified-seam-home .hint{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;letter-spacing:.08em;pointer-events:none;color:#fff;background:#254e49cc;border-radius:20px;padding:5px 12px;transition:opacity .6s}
+#unified-seam-home .transition-layer{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#unified-seam-home .explore-panel{position:absolute;z-index:6;left:50%;bottom:44px;transform:translateX(-50%);width:min(92%,420px);background:#ed8839;color:#14302c;padding:17px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 24px #163e3638;border-radius:5px;text-align:left}
+#unified-seam-home .explore-panel[hidden]{display:none}
+#unified-seam-home .explore-panel strong{font-size:19px;display:block;line-height:1.25}
+#unified-seam-home .explore-panel small{font-size:13px;display:block;margin-top:5px}
+#unified-seam-home .explore-panel .panel-link{color:#14302c;font-size:13px;font-weight:700;text-decoration:underline;white-space:nowrap}
+#unified-seam-home .explore-panel .panel-close{color:#14302c;background:transparent;border:0;font-size:23px;min-width:30px;min-height:35px;padding:0;margin-left:auto;cursor:pointer}
+#unified-seam-home .explore-panel .panel-text{flex:1}
+#unified-seam-home .nav-item:focus-visible,#unified-seam-home .enter:focus-visible,#unified-seam-home .lang button:focus-visible,#unified-seam-home .panel-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#unified-seam-home .word-area:focus-visible{outline:3px solid #14302c;outline-offset:2px}
+
+/* ===== 英文橫式 ===== */
+#unified-seam-home[data-lang="en"] .layout{inset:0;height:100%;grid-template-columns:1fr repeat(4,minmax(0,110px)) 1fr;grid-template-rows:repeat(var(--count),minmax(0,1fr));align-items:center;justify-items:center;text-align:center}
+#unified-seam-home[data-lang="en"] .layout h2,#unified-seam-home[data-lang="en"] .subtitle,#unified-seam-home[data-lang="en"] .layout p,#unified-seam-home[data-lang="en"] .enter,#unified-seam-home[data-lang="en"] .nav-item,#unified-seam-home[data-lang="en"] .lang button,#unified-seam-home[data-lang="en"] .word span{writing-mode:horizontal-tb;text-orientation:mixed}
+#unified-seam-home[data-lang="en"] .brand{width:52px;height:52px}
+#unified-seam-home[data-lang="en"] h2{font:700 clamp(19px,3vw,28px)/var(--sw) "Helvetica Neue",Arial,sans-serif;letter-spacing:.005em;white-space:normal;max-width:92%;text-wrap:balance;align-self:start}
+#unified-seam-home[data-lang="en"] .subtitle{font-size:14px;letter-spacing:.13em;margin:0;line-height:var(--sw);font-weight:300}
+#unified-seam-home[data-lang="en"] p{width:min(84%,620px);height:auto;text-align:center;font:300 14px/var(--sw) "Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;align-self:start}
+#unified-seam-home[data-lang="en"] .enter{font:700 14px/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:.025em;min-height:42px;padding:12px 24px}
+#unified-seam-home[data-lang="en"] .nav-item{font:600 14px/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;white-space:normal;text-align:center;width:max-content;max-width:95%}
+#unified-seam-home[data-lang="en"] .lang button{min-height:32px;padding:7px 12px}
+#unified-seam-home[data-lang="en"] .word{flex-direction:row-reverse;align-items:center;gap:9px}
+#unified-seam-home[data-lang="en"] .large{--en:clamp(27px,4.8vw,53px);--zh:clamp(14px,1.8vw,20px)}
+#unified-seam-home[data-lang="en"] .small{--en:clamp(14px,2vw,20px);--zh:11px}
+#unified-seam-home[data-lang="en"] .word .en{font-weight:300;letter-spacing:.02em}
+#unified-seam-home[data-lang="en"] .word .zh{letter-spacing:.04em}
+#unified-seam-home[data-lang="en"] .word-area.large:nth-child(odd) .en,#unified-seam-home[data-lang="en"] .word-area.small:nth-child(even) .en{font-weight:700}
+@media(max-width:520px){
+#unified-seam-home .large{--zh:25px;--en:12px}
+#unified-seam-home .small{--zh:12px;--en:10px}
+#unified-seam-home .layout{top:144px}
+#unified-seam-home:not([data-lang="en"]) .brand{width:34px;height:34px;border-radius:8px}
+#unified-seam-home[data-lang="en"] .brand{width:48px;height:48px}
+#unified-seam-home h2{font-size:19px}
+#unified-seam-home .subtitle{font-size:11px}
+#unified-seam-home p{font-size:12px;height:320px}
+#unified-seam-home .nav-item{font-size:12px}
+#unified-seam-home .enter{font-size:11px;min-width:25px;padding:12px 5px}
+#unified-seam-home[data-lang="en"] .large{--en:21px;--zh:12px}
+#unified-seam-home[data-lang="en"] .small{--en:12px;--zh:10px}
+#unified-seam-home[data-lang="en"] .word{gap:5px}
+#unified-seam-home[data-lang="en"] h2{font-size:19px}
+#unified-seam-home[data-lang="en"] .subtitle{font-size:12px}
+#unified-seam-home[data-lang="en"] p{font-size:12px;width:92%}
+#unified-seam-home[data-lang="en"] .nav-item{font-size:12px}
+}
+
+/* ===== 優化版（data-opt=1）：只改字體、對比、提示，不改色塊與開縫機制 ===== */
+#unified-seam-home[data-opt="1"] .word-area{color:#14302c}
+#unified-seam-home[data-opt="1"] .zh{font-family:"Noto Serif TC","Songti TC",serif;font-weight:500}
+#unified-seam-home[data-opt="1"] .word .en,#unified-seam-home[data-opt="1"][data-lang="en"] .word .en{font-family:"Playfair Display","Noto Serif TC",Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.02em}
+#unified-seam-home[data-opt="1"][data-lang="en"] .word .zh{font-weight:500}
+#unified-seam-home[data-opt="1"] h2{font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;letter-spacing:.14em}
+#unified-seam-home[data-opt="1"][data-lang="en"] h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:0}
+#unified-seam-home[data-opt="1"] .subtitle{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:400;color:#eef2e8;letter-spacing:.05em}
+#unified-seam-home[data-opt="1"][data-lang="en"] .subtitle{font-family:"Noto Sans TC",sans-serif;font-weight:400;letter-spacing:.16em}
+#unified-seam-home[data-opt="1"] p{font-family:"Noto Sans TC",sans-serif;font-weight:400;font-size:14px;color:#fff;letter-spacing:.04em}
+#unified-seam-home[data-opt="1"][data-lang="en"] p{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-weight:400;font-size:15px;letter-spacing:.005em}
+#unified-seam-home[data-opt="1"] .enter{background:#ed8839;color:#14302c;font-weight:700;border-radius:15px;box-shadow:inset 0 0 0 2px #14302c}
+#unified-seam-home[data-opt="1"] .enter:hover,#unified-seam-home[data-opt="1"] .enter:focus-visible{background:#ff9b49;color:#14302c}
+#unified-seam-home[data-opt="1"] .nav-item{font-weight:500;font-size:16px;text-decoration-thickness:1.5px;text-underline-offset:5px}
+#unified-seam-home[data-opt="1"][data-lang="en"] .nav-item{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:15px}
+#unified-seam-home[data-opt="1"] .nav-item:hover{text-decoration-thickness:3px}
+#unified-seam-home[data-opt="1"] .hint{font-size:12px;font-weight:500;background:#14302c;padding:7px 16px}
+#unified-seam-home[data-opt="1"] .hint.gone{opacity:0}
+#unified-seam-home[data-opt="1"] .explore-panel{border-radius:12px}
+
+
+/* ===== 掉落的關鍵字 ===== */
+#unified-seam-home .toklayer{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+#unified-seam-home .tokbody{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none;will-change:transform;user-select:none;-webkit-user-select:none}
+#unified-seam-home .tok{display:flex;align-items:center;min-height:46px;padding:8px 18px;background:#ed8839;color:#14302c;border:2px solid #14302c;border-radius:14px;font:700 22px/1.2 "Noto Serif TC","Songti TC",serif;letter-spacing:.06em;text-decoration:none;white-space:nowrap;cursor:grab}
+#unified-seam-home[data-lang="en"] .tok{font:700 20px/1.2 "Playfair Display",Georgia,"Times New Roman",serif;letter-spacing:.01em}
+#unified-seam-home .tok:hover,#unified-seam-home .tokbody.mag .tok{background:#ff9b49}
+#unified-seam-home .tokbody.drag .tok{cursor:grabbing;box-shadow:0 10px 20px #0000003a}
+#unified-seam-home .tok:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#unified-seam-home .tsplit{display:none;position:absolute;top:-11px;right:-11px;width:24px;height:24px;border-radius:50%;border:2px solid #14302c;background:#fff;color:#14302c;font:700 13px/1 sans-serif;padding:0;cursor:pointer}
+#unified-seam-home .tokbody.multi:hover .tsplit,#unified-seam-home .tokbody.multi:focus-within .tsplit{display:block}
+#unified-seam-home .tokbody.fx .tok{animation:tokpop .3s ease-out}
+@keyframes tokpop{0%{transform:scale(1)}40%{transform:scale(1.09)}100%{transform:scale(1)}}
+
+#unified-seam-home .nav-item{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;writing-mode:horizontal-tb!important}
+#unified-seam-home .nav-item:focus-visible{width:auto;height:auto;overflow:visible;clip:auto;left:12px;top:68px;z-index:10;background:#14302c;color:#fff;padding:8px 14px;border-radius:10px;outline:3px solid #ed8839;text-decoration:none;font-size:14px}
+
+</style>
+<section class="stage" aria-label="台灣議題本位藝術與教育平台互動首頁">
+<div class="underlay">
+<button type="button" class="word-area small" data-x="0.09" data-y="0.3" data-mx="0.65" data-my="0.125" data-dest="0" aria-label="探索台灣 Taiwan"><span class="word"><span class="zh">台灣</span><span class="en" lang="en">Taiwan</span></span></button>
+<button type="button" class="word-area small" data-x="0.64" data-y="0.915" data-mx="0.45" data-my="0.835" data-dest="0" aria-label="探索台灣 Taiwan"><span class="word"><span class="zh">台灣</span><span class="en" lang="en">Taiwan</span></span></button>
+<button type="button" class="word-area large" data-x="0.84" data-y="0.79" data-mx="0.7" data-my="0.79" data-dest="1" aria-label="探索議題本位 Issue-based"><span class="word"><span class="zh">議題本位</span><span class="en" lang="en">Issue-based</span></span></button>
+<button type="button" class="word-area small" data-x="0.9" data-y="0.4" data-mx="0.1" data-my="0.165" data-dest="1" aria-label="探索議題本位 Issue-based"><span class="word"><span class="zh">議題本位</span><span class="en" lang="en">Issue-based</span></span></button>
+<button type="button" class="word-area small" data-x="0.4" data-y="0.04" data-mx="0.1" data-my="0.04" data-dest="2" aria-label="探索藝術 Art"><span class="word"><span class="zh">藝術</span><span class="en" lang="en">Art</span></span></button>
+<button type="button" class="word-area small" data-x="0.12" data-y="0.54" data-mx="0.12" data-my="0.915" data-dest="2" aria-label="探索藝術 Art"><span class="word"><span class="zh">藝術</span><span class="en" lang="en">Art</span></span></button>
+<button type="button" class="word-area small" data-x="0.6" data-y="0.04" data-mx="0.55" data-my="0.04" data-dest="3" aria-label="探索實踐 Practice"><span class="word"><span class="zh">實踐</span><span class="en" lang="en">Practice</span></span></button>
+<button type="button" class="word-area small" data-x="0.92" data-y="0.54" data-mx="0.45" data-my="0.915" data-dest="3" aria-label="探索實踐 Practice"><span class="word"><span class="zh">實踐</span><span class="en" lang="en">Practice</span></span></button>
+<button type="button" class="word-area small" data-x="0.1" data-y="0.45" data-mx="0.4" data-my="0.875" data-dest="4" aria-label="探索教育 Education"><span class="word"><span class="zh">教育</span><span class="en" lang="en">Education</span></span></button>
+<button type="button" class="word-area small" data-x="0.45" data-y="0.875" data-mx="0.8" data-my="0.915" data-dest="4" aria-label="探索教育 Education"><span class="word"><span class="zh">教育</span><span class="en" lang="en">Education</span></span></button>
+<button type="button" class="word-area large" data-x="0.72" data-y="0.125" data-mx="0.91" data-my="0.165" data-dest="5" aria-label="探索案例 Cases"><span class="word"><span class="zh">案例</span><span class="en" lang="en">Cases</span></span></button>
+<button type="button" class="word-area large" data-x="0.2" data-y="0.79" data-mx="0.22" data-my="0.79" data-dest="6" aria-label="探索名詞解釋 Glossary"><span class="word"><span class="zh">名詞解釋</span><span class="en" lang="en">Glossary</span></span></button>
+<button type="button" class="word-area large" data-x="0.22" data-y="0.17" data-mx="0.34" data-my="0.085" data-dest="7" aria-label="探索教學方法 Teaching Methods"><span class="word"><span class="zh">教學方法</span><span class="en" lang="en">Teaching Methods</span></span></button>
 </div>
-<main>
-  <img src="/logo-512.png" alt="台灣議題本位藝術與教育平台標誌" id="logo" width="112" height="112">
-  <div class="zh" lang="zh-Hant">
-    <h1>台灣議題本位藝術與教育平台</h1>
-    <p>以議題為入口，收錄台灣社區藝術、社會參與式藝術、公共藝術與藝術教育的實踐案例資料庫，含案例、名詞解釋與教學方法。</p>
-    <a class="go" href="/taiwan-issue-art-education/">進入平台</a>
-    <nav aria-label="快速連結">
-      <a href="/taiwan-issue-art-education/#directory">案例</a>
-      <a href="/taiwan-issue-art-education/#issues">議題</a>
-      <a href="/taiwan-issue-art-education/#glossary">名詞解釋</a>
-      <a href="/taiwan-issue-art-education/#methods">教學方法</a>
-    </nav>
-  </div>
-  <div class="en" lang="en">
-    <h1>Issue-based Art and Education in Taiwan</h1>
-    <p>Starting from social issues, a database of Taiwanese issue-based art practice and art education: community art, socially engaged art and public art, with a glossary and teaching methods.</p>
-    <a class="go" href="/taiwan-issue-art-education/">Enter the platform</a>
-    <nav aria-label="Quick links">
-      <a href="/taiwan-issue-art-education/#directory">Cases</a>
-      <a href="/taiwan-issue-art-education/#issues">Issues</a>
-      <a href="/taiwan-issue-art-education/#glossary">Glossary</a>
-      <a href="/taiwan-issue-art-education/#methods">Teaching methods</a>
-    </nav>
-  </div>
-</main>
+<canvas class="surface" role="img" aria-label="綠色色塊沿接縫展開橘色細縫，接近首頁文字時縮小"></canvas>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-language="zh" aria-pressed="true">中文</button><button type="button" data-language="en" aria-pressed="false">English</button></div>
+<div class="layout">
+<div class="brand"><img src="/home-logo.png" alt="台灣議題本位藝術與教育平台標誌" width="44" height="44"></div>
+<h2 role="heading" aria-level="1">台灣議題本位藝術與教育平台</h2>
+<span class="subtitle" lang="en">Taiwan Issue-Based Art and Education Platform</span>
+<p>以議題為入口，收錄台灣社區藝術、社會參與式藝術、公共藝術與藝術教育的實踐案例資料庫，含案例、名詞解釋與教學方法。</p>
+<a class="enter" href="/taiwan-issue-art-education/">進入平台</a>
+<a class="nav-item" href="https://joanpan007-alt.github.io/taiwan-issue-art-education/#directory" target="_blank" rel="noopener noreferrer">案例</a><a class="nav-item" href="https://joanpan007-alt.github.io/taiwan-issue-art-education/#issues" target="_blank" rel="noopener noreferrer">議題</a><a class="nav-item" href="https://joanpan007-alt.github.io/taiwan-issue-art-education/#glossary" target="_blank" rel="noopener noreferrer">名詞解釋</a><a class="nav-item" href="https://joanpan007-alt.github.io/taiwan-issue-art-education/#methods" target="_blank" rel="noopener noreferrer">教學方法</a>
+</div>
+<div class="explore-panel" hidden aria-live="polite"><div class="panel-text"><strong></strong><small></small></div><a class="panel-link" href="#" target="_blank" rel="noopener noreferrer">前往</a><button type="button" class="panel-close" aria-label="關閉 Close">×</button></div>
+<div class="hint">移動探索・停留發現・長按擴張</div>
+</section>
 <script>
-(function(){
-  var TITLE={zh:"台灣議題本位藝術與教育平台｜議題藝術實踐案例、名詞與教學方法",en:"Issue-based Art and Education in Taiwan | Cases, Glossary and Teaching Methods"};
-  var btns=document.querySelectorAll(".langsw button");
-  function apply(l,save){
-    document.body.setAttribute("data-lang",l);
-    document.documentElement.lang=l==="en"?"en":"zh-Hant";
-    document.title=TITLE[l];
-    document.getElementById("logo").alt=l==="en"?"Issue-based Art and Education in Taiwan logo":"台灣議題本位藝術與教育平台標誌";
-    for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-pressed",btns[i].getAttribute("data-set")===l?"true":"false");
-    if(save){try{localStorage.setItem("iaLang",l);}catch(e){}}
-  }
-  var cur="zh";
-  try{if(localStorage.getItem("iaLang")==="en")cur="en";}catch(e){}
-  apply(cur,false);
-  for(var i=0;i<btns.length;i++)btns[i].addEventListener("click",function(){apply(this.getAttribute("data-set"),true);});
+(()=>{
+ const BASE='https://joanpan007-alt.github.io/taiwan-issue-art-education/';
+ const root=document.getElementById('unified-seam-home'),stage=root.querySelector('.stage'),canvas=root.querySelector('.surface'),ctx=canvas.getContext('2d'),base=document.createElement('canvas'),bg=base.getContext('2d'),words=[...root.querySelectorAll('.word-area')],elements=[...root.querySelector('.layout').children];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let horizontal=true,w=0,h=0,sw=0,count=0,dpr=1,frame=0,started=false,hold=null,pid=null,nearFactor=1;
+ let x=0,y=0,r=0,tx=0,ty=0,tr=0;
+ let active=false,lastMove=0,velocity=0,leaveAt=0,hoverWord=null,focusWord=null,hoverSince=0,focusAmount=0,trail=null,touched=false,demoTimer=0;
+ const panel=root.querySelector('.explore-panel'),hint=root.querySelector('.hint');
+ /* 關鍵字 → 平台既有入口（皆為實際存在的路由） */
+ const destinations=[
+  ['台灣','Taiwan','案例地圖：台灣各縣市的藝術實踐案例','Case map: art practice across Taiwan','#map'],
+  ['議題本位','Issue-based','社會議題分布與分類','Browse cases by social issue','#issues'],
+  ['藝術','Art','案例資料庫：依藝術形式瀏覽','Case directory: browse by art form','#directory'],
+  ['實踐','Practice','案例資料庫：藝術行動與參與式案例','Case directory: participatory practice','#directory'],
+  ['教育','Education','名詞解釋','Glossary','#glossary'],
+  ['案例','Cases','案例資料庫','Case directory','#directory'],
+  ['名詞解釋','Glossary','名詞解釋','Glossary','#glossary'],
+  ['教學方法','Teaching Methods','教學方法與教育資源','Teaching methods and resources','#methods']];
+ function showDestination(i){const t=destinations[i],en=root.dataset.lang==='en';panel.querySelector('strong').textContent=t[en?1:0];panel.querySelector('small').textContent=t[en?3:2];const a=panel.querySelector('.panel-link');a.textContent=en?'Open':'前往';a.href=BASE+t[4];panel.hidden=false}
+ panel.querySelector('.panel-close').addEventListener('click',()=>{panel.hidden=true});
+ function closestWord(cx,cy){let chosen=null,best=25;const b=stage.getBoundingClientRect();for(const word of words){const q=word.querySelector('.word').getBoundingClientRect(),dx=Math.max(q.left-b.left-cx,0,cx-(q.right-b.left)),dy=Math.max(q.top-b.top-cy,0,cy-(q.bottom-b.top)),d=Math.hypot(dx,dy);if(d<best){best=d;chosen=word}}return chosen}
+ const radius=()=>Math.max(36,Math.min(57,w*.063)),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+ function arrange(){
+   stage.style.setProperty('--count',count);stage.style.setProperty('--sw',sw+'px');
+   if(horizontal){
+     elements.forEach((el,i)=>{if(i<5)el.style.gridColumn='1 / -1'});
+     const lh=el=>Math.max(1,Math.ceil((el.getBoundingClientRect().height-.5)/sw));
+     const lt=lh(elements[1]),ls=lh(elements[2]),lp=lh(elements[3]);
+     // logo(2) · gap · title · subtitle(緊貼) · gap · paragraph · gap · button(2)
+     const total=2+1+lt+ls+1+lp+1+2;
+     let rr=Math.max(2,Math.floor((count-total)/2)+1);
+     elements[0].style.gridRow=rr+' / span 2';rr+=3;
+     elements[1].style.gridRow=rr+' / span '+lt;rr+=lt;
+     elements[2].style.gridRow=rr+' / span '+ls;rr+=ls+1;
+     elements[3].style.gridRow=rr+' / span '+lp;rr+=lp+1;
+     elements[4].style.gridRow=rr+' / span 2';
+     return;
+   }
+   elements.forEach(el=>{el.style.gridRow='1';el.style.gridColumn=''});
+   const spare=count>=17?1:0,total=7+3*spare;
+   let col=Math.floor((count+total)/2);
+   elements.slice(0,5).forEach((el,i)=>{
+     const span=i===3?3:1;
+     el.style.gridColumn=(col-span+1)+' / span '+span;
+     col-=span;if(spare&&[0,2,3].includes(i))col--;
+   });
+ }
+ function resize(){
+   const box=stage.getBoundingClientRect();w=box.width;h=box.height;if(!w||!h)return;
+   dpr=Math.min(devicePixelRatio||1,2);canvas.width=base.width=Math.round(w*dpr);canvas.height=base.height=Math.round(h*dpr);bg.setTransform(dpr,0,0,dpr,0,0);
+   horizontal=root.dataset.lang==='en';const cross=horizontal?h:w;count=Math.max(11,Math.round(cross/34));sw=cross/count;arrange();
+   const tones=['#295953','#2c5d56','#2b5b55','#2e6058'];
+   for(let i=0;i<count;i++){const edge=Math.round(i*sw*dpr)/dpr;bg.fillStyle=tones[i%4];const thickness=Math.round((i+1)*sw*dpr)/dpr-edge;if(horizontal)bg.fillRect(0,edge,w,thickness);else bg.fillRect(edge,0,thickness,h)}
+   words.forEach(word=>{
+     const px=Number(w<=520?word.dataset.mx:word.dataset.x),py=Number(w<=520?word.dataset.my:word.dataset.y);
+     if(horizontal){
+       const width=word.querySelector('.word').getBoundingClientRect().width;
+       const sx=clamp(px*w,width/2+7,w-width/2-7),sy=clamp(Math.round(py*count),1,count-1)*sw;
+       word.style.setProperty('--x',sx+'px');word.style.setProperty('--y',sy+'px');return;
+     }
+     const sx=Math.max(1,Math.min(count-1,Math.round(px*count)))*sw;
+     word.style.setProperty('--x',sx+'px');word.style.setProperty('--y',py*100+'%');
+   });
+   if(!started){
+      const a=words[0].getBoundingClientRect(),b=stage.getBoundingClientRect();
+      x=tx=a.left+a.width/2-b.left;y=ty=a.top+a.height/2-b.top;r=tr=radius()*.9;started=true
+   }draw();
+   bodies.forEach(b=>{b.x=clamp(b.x,0,Math.max(0,w-b.w))});if(bodies.length)wakeTok();
+ }
+ function draw(){
+   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='source-over';ctx.drawImage(base,0,0,w,h);
+   if(!sw)return;
+   const move=(a,b)=>horizontal?ctx.moveTo(b,a):ctx.moveTo(a,b);
+   const line=(a,b)=>horizontal?ctx.lineTo(b,a):ctx.lineTo(a,b);
+   ctx.save();ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';
+   function lens(seam,v,width,length,opacity=1){
+     if(width<.4||length<2)return;
+     ctx.globalAlpha=opacity;ctx.beginPath();
+     for(let i=0;i<=64;i++){const t=i/32-1,spread=width*Math.pow(Math.max(0,1-t*t),1.35);if(i===0)move(seam-spread,v+t*length);else line(seam-spread,v+t*length)}
+     for(let i=64;i>=0;i--){const t=i/32-1,spread=width*Math.pow(Math.max(0,1-t*t),1.35);line(seam+spread,v+t*length)}
+     ctx.closePath();ctx.fill();
+   }
+   const f=focusWord?clamp(focusAmount,0,1):0;
+   const mix=f*f*(3-2*f);
+   let target=null;
+   if(focusWord&&mix>0){
+     const b=stage.getBoundingClientRect(),q=focusWord.querySelector('.word').getBoundingClientRect();
+     const cx=q.left+q.width/2-b.left,cy=q.top+q.height/2-b.top;
+     target={index:clamp(Math.round((horizontal?cy:cx)/sw),1,count-1),axis:horizontal?cx:cy,
+       length:Math.max(radius()*1.75,(horizontal?q.width:q.height)*.83+18),
+       width:Math.max(17,(horizontal?q.height:q.width)*.83+6)};
+   }
+   function reveal(px,py,rr,scale=1){
+     const u=horizontal?py:px,v=horizontal?px:py,nearest=clamp(Math.round(u/sw),1,count-1);
+     for(let j=Math.max(1,nearest-1);j<=Math.min(count-1,nearest+1);j++){
+       const seam=j*sw,p=Math.max(0,1-Math.abs(u-seam)/sw),weight=j===nearest?Math.max(.23,p):p*.7;if(weight<.03)continue;
+       const width=Math.min(sw*.95,Math.min(17,sw*.49)*rr/radius())*Math.pow(weight,.75),length=rr*(.69+.31*weight)*1.75;
+       lens(seam,v,width*scale,length*scale);
+     }
+   }
+   if(trail&&mix<.99){const fade=clamp(1-(performance.now()-trail.time)/300,0,1);if(fade>0)reveal(trail.x,trail.y,trail.r*fade,(1-mix)**2)}
+   const u=horizontal?y:x,v=horizontal?x:y,nearest=clamp(Math.round(u/sw),1,count-1);
+   if(r>=1.5||target){
+     for(let j=1;j<count;j++){
+       const seam=j*sw,p=Math.max(0,1-Math.abs(u-seam)/sw),weight=j===nearest?Math.max(.23,p):p*.7;
+       const width=Math.min(sw*.95,Math.min(17,sw*.49)*r/radius())*Math.pow(weight,.75);
+       const length=weight>.03?r*(.69+.31*weight)*1.75:0;
+       if(target&&j===target.index){
+         lens(seam,v+(target.axis-v)*mix,width+(target.width-width)*mix,length+(target.length-length)*mix);
+       }else if(weight>.03&&mix<.99){
+         const shrink=(1-mix)**2;
+         lens(seam,v,width*shrink,length*shrink);
+       }
+     }
+   }
+   ctx.restore();
+ }
+ function proximity(clientX,clientY){
+   let min=Infinity;
+   elements.forEach(el=>{if(el.classList.contains('nav-item'))return;const a=el.getBoundingClientRect();const dx=Math.max(a.left-clientX,0,clientX-a.right),dy=Math.max(a.top-clientY,0,clientY-a.bottom);min=Math.min(min,Math.hypot(dx,dy))});
+   const t=clamp(min/65,0,1);return .12+.88*t*t*(3-2*t);
+ }
+ function tick(){
+   frame=0;const now=performance.now(),growing=hold!==null,progress=growing?Math.min(1,(now-hold)/1500):0;
+   const since=now-lastMove,scale=.65+.45*clamp(since/250,0,1)+.15*(1-clamp(velocity/1.5,0,1));
+   if(focusWord!==hoverWord&&focusAmount<.015){focusAmount=0;focusWord=hoverWord}
+   const focusTarget=active&&focusWord&&focusWord===hoverWord&&!growing?clamp((now-hoverSince-360)/530,0,1):0;
+   focusAmount+=(focusTarget-focusAmount)*(reduced?1:.20);
+   if(Math.abs(focusTarget-focusAmount)<.012)focusAmount=focusTarget;
+   if(active)tr=radius()*nearFactor*(growing?(1+1.12*(1-Math.pow(1-progress,2))):scale);
+   else if(leaveAt&&now-leaveAt>=300)tr=0;
+   const t=reduced?1:.22;x+=(tx-x)*t;y+=(ty-y)*t;r+=(tr-r)*t;draw();
+   if((active&&(since<500||growing&&progress<1||hoverWord&&now-hoverSince<1050))||(leaveAt&&now-leaveAt<300)||(trail&&now-trail.time<300)||Math.abs(focusTarget-focusAmount)>.015||Math.abs(x-tx)+Math.abs(y-ty)+Math.abs(r-tr)>.3)frame=requestAnimationFrame(tick);
+ }
+ function wake(){if(!frame)frame=requestAnimationFrame(tick)}
+ function interacted(){touched=true;clearTimeout(demoTimer);hint.classList.add('gone')}
+ function point(e){
+   if(e.target.closest('.explore-panel'))return;
+   interacted();
+   const b=stage.getBoundingClientRect(),nx=e.clientX-b.left,ny=e.clientY-b.top,now=performance.now(),dist=Math.hypot(nx-tx,ny-ty);
+   if(active&&focusAmount<.1&&dist>20&&r>8)trail={x,y,r:r*.58,time:now};
+   velocity=active?Math.min(3,dist/Math.max(16,now-lastMove)):0;active=true;leaveAt=0;lastMove=now;tx=nx;ty=ny;nearFactor=proximity(e.clientX,e.clientY);
+   const next=nearFactor>.38?closestWord(nx,ny):null;
+   if(next!==hoverWord||dist>22){hoverWord=next;hoverSince=now}
+   wake();
+ }
+ stage.addEventListener('pointermove',point);
+ stage.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary||e.target.closest('.lang,.enter,.nav-item,.explore-panel,.tokbody'))return;point(e);hold=performance.now();pid=e.pointerId;wake()});
+ function release(e){if(hold===null||e.pointerId!==pid)return;hold=null;pid=null;wake()}
+ window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
+ function close(){active=false;hold=null;pid=null;hoverWord=null;leaveAt=performance.now();wake()}
+ stage.addEventListener('pointerleave',close);window.addEventListener('blur',close);
+ stage.addEventListener('contextmenu',e=>{if(e.target.closest('.underlay'))e.preventDefault()});
+ words.forEach(word=>{
+   function inspect(){const b=stage.getBoundingClientRect(),q=word.querySelector('.word').getBoundingClientRect();tx=q.left+q.width/2-b.left;ty=q.top+q.height/2-b.top;nearFactor=proximity(q.left+q.width/2,q.top+q.height/2);hoverWord=word;hoverSince=performance.now()-600;active=true;lastMove=performance.now();wake()}
+   word.addEventListener('focus',inspect);
+   word.addEventListener('click',e=>{if(e.detail===0||hoverWord===word||e.pointerType==='touch'){inspect();if(desktop())dropToken(Number(word.dataset.dest),word);else showDestination(Number(word.dataset.dest))}});
+ });
+ /* 優化版：進站 1.6 秒沒有任何操作時，自動示範一次開縫，教訪客「這裡可以探索」 */
+ function demo(){
+   if(touched||root.dataset.opt!=='1'||reduced)return;
+   const b=stage.getBoundingClientRect(),q=words[2].querySelector('.word').getBoundingClientRect();
+   tx=q.left+q.width/2-b.left+(horizontal?-90:0);ty=q.top+q.height/2-b.top+(horizontal?0:70);nearFactor=.8;active=true;lastMove=performance.now();wake();
+   demoTimer=setTimeout(()=>{if(!touched)close()},1800);
+ }
+ function armDemo(){clearTimeout(demoTimer);touched=false;hint.classList.remove('gone');demoTimer=setTimeout(demo,1600)}
+
+ /* ===== 桌機：點擊關鍵字 → 橘色字塊從上方落下、堆在下方；字塊靠近會像磁鐵吸成一個詞 ===== */
+ const tokLayer=document.createElement('div');tokLayer.className='toklayer';stage.append(tokLayer);
+ const LABEL={zh:['台灣','議題本位','藝術','實踐','教育','案例','名詞解釋','教學方法'],en:['Taiwan','Issue-based','Art','Practice','Education','Cases','Glossary','Teaching Methods']};
+ const SOLO={0:'#map',1:'#issues',2:'#directory',3:'#directory',4:'#series',5:'#directory',6:'#glossary',7:'#methods'};
+ const PAIR={'0,2':'#map','2,3':'#directory','2,4':'#methods','3,4':'#series','1,4':'#issues','0,1':'#issues','0,4':'#methods'};
+ const TRIPLE={'0,2,4':'#methods'};
+ const DEST_NAME={'#directory':['案例資料庫','Case directory'],'#map':['案例地圖','Case map'],'#issues':['社會議題分布','Issues'],'#glossary':['名詞解釋','Glossary'],'#methods':['教學方法','Teaching methods'],'#series':['系列','Series'],'#about':['關於本計畫','About']};
+ function comboKey(ws){
+   const tab=ws.find(i=>i>=5);
+   if(tab!==undefined)return(ws.includes(0)&&ws.includes(5))?'#map':SOLO[tab];
+   const k=[...ws].sort((a,b)=>a-b);
+   if(k.length===1)return SOLO[k[0]];if(k.length===2)return PAIR[k.join(',')]||'#directory';if(k.length===3)return TRIPLE[k.join(',')]||'#directory';return '';
+ }
+ const comboHref=ws=>BASE+comboKey(ws);
+ const bodies=[];let tokFrame=0,tokLast=0,drag=null,hintTimer=0,firstDrop=true;
+ const G=2600,SNAP=40;
+ const finePointer=matchMedia('(hover:hover) and (pointer:fine)');
+ const desktop=()=>finePointer.matches&&w>520;
+ const floorY=()=>h-10;
+ const isEn=()=>root.dataset.lang==='en';
+ function labelOf(b){const t=LABEL[isEn()?'en':'zh'];return b.ws.map(i=>t[i]).join(isEn()?' ':'')}
+ function placeBody(b){b.el.style.transform='translate('+b.x+'px,'+b.y+'px)'}
+ function renderBody(b){
+   b.txt.textContent=labelOf(b);b.link.href=comboHref(b.ws);
+   const nm=DEST_NAME[comboKey(b.ws)];b.link.setAttribute('aria-label',(isEn()?'Go to ':'前往 ')+(nm?nm[isEn()?1:0]:(isEn()?'Home':'平台首頁'))+' — '+labelOf(b));
+   b.el.classList.toggle('multi',b.ws.length>1);
+   b.w=b.el.offsetWidth;b.h=b.el.offsetHeight;placeBody(b);
+ }
+ function overlapsRect(b,o){return b.x<o.x+o.w-2&&b.x+b.w>o.x+2&&b.y<o.y+o.h-2&&b.y+b.h>o.y+2}
+ function unstick(b){for(let n=0;n<8;n++){const o=bodies.find(o=>o!==b&&overlapsRect(b,o));if(!o)break;b.y=o.y-b.h}}
+ function makeBody(ws){
+   const el=document.createElement('div');el.className='tokbody';
+   const a=document.createElement('a');a.className='tok';a.target='_blank';a.rel='noopener noreferrer';a.draggable=false;
+   const txt=document.createElement('span');a.append(txt);
+   const sp=document.createElement('button');sp.type='button';sp.className='tsplit';sp.textContent='×';sp.setAttribute('aria-label','分開 Split');
+   el.append(a,sp);tokLayer.append(el);
+   const b={ws,el,link:a,txt,x:0,y:0,w:0,h:0,vy:0,moved:false,cand:null};
+   bodies.push(b);
+   a.addEventListener('click',e=>{if(b.moved){e.preventDefault()}});
+   a.addEventListener('dragstart',e=>e.preventDefault());
+   sp.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();splitBody(b)});
+   el.addEventListener('pointerdown',e=>{
+     if(e.button!==0||e.target.closest('.tsplit'))return;
+     const r=stage.getBoundingClientRect();
+     drag={b,id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:e.clientX-r.left-b.x,oy:e.clientY-r.top-b.y,on:false};
+     window.addEventListener('pointermove',onMove);window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+   });
+   const onMove=e=>{
+     if(!drag||drag.b!==b||e.pointerId!==drag.id)return;
+     if(!drag.on){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6)return;drag.on=true;b.moved=true;b.vy=0;el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){}}
+     const r=stage.getBoundingClientRect();
+     const x=clamp(e.clientX-r.left-drag.ox,0,w-b.w),y=clamp(e.clientY-r.top-drag.oy,0,h-b.h);
+     const c=findSnap(b,x,y);
+     if(b.cand&&(!c||c.o!==b.cand.o))b.cand.o.el.classList.remove('mag');
+     b.cand=c;
+     if(c){c.o.el.classList.add('mag');const p=Math.pow(Math.min(1,(1-c.g/SNAP)*1.4),.7);b.x=x+(c.sx-x)*p;b.y=y+(c.sy-y)*p}else{b.x=x;b.y=y}
+     placeBody(b);wakeTok();
+   };
+   const end=e=>{
+     if(!drag||drag.b!==b||e.pointerId!==drag.id)return;
+     window.removeEventListener('pointermove',onMove);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);
+     const was=drag.on;drag=null;el.classList.remove('drag');
+     if(b.cand){b.cand.o.el.classList.remove('mag')}
+     if(was){if(b.cand)mergeBodies(b,b.cand);else unstick(b);b.cand=null;b.vy=0;setTimeout(()=>{b.moved=false},60)}
+     wakeTok();
+   };
+   a.addEventListener('keydown',e=>{
+     if(!e.shiftKey||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;
+     e.preventDefault();b.x=clamp(b.x+(e.key==='ArrowLeft'?-36:36),0,w-b.w);
+     const c=findSnap(b,b.x,b.y);if(c)mergeBodies(b,c);else unstick(b);
+     placeBody(b);wakeTok();
+   });
+   return b;
+ }
+ function findSnap(b,x,y){
+   let best=null;
+   for(const o of bodies){
+     if(o===b)continue;
+     if(b.ws.some(i=>i>=5)||o.ws.some(i=>i>=5))continue;
+     if(Math.abs((y+b.h/2)-(o.y+o.h/2))>Math.max(b.h,o.h)*1.3)continue;
+     const gR=Math.abs(o.x-(x+b.w)),gL=Math.abs(x-(o.x+o.w));
+     if(gR<SNAP&&(!best||gR<best.g))best={o,g:gR,side:'R',sx:o.x-b.w,sy:o.y};
+     if(gL<SNAP&&(!best||gL<best.g))best={o,g:gL,side:'L',sx:o.x+o.w,sy:o.y};
+   }
+   return best;
+ }
+ function mergeBodies(b,c){
+   const o=c.o;
+   b.ws=c.side==='R'?b.ws.concat(o.ws):o.ws.concat(b.ws);
+   const left=c.side==='R'?c.sx:o.x;
+   o.el.remove();bodies.splice(bodies.indexOf(o),1);
+   renderBody(b);b.x=clamp(left,0,w-b.w);b.y=c.sy;b.vy=0;placeBody(b);unstick(b);
+   b.el.classList.remove('fx');void b.el.offsetWidth;b.el.classList.add('fx');
+ }
+ function splitBody(b){
+   if(b.ws.length<2)return;
+   const rest=b.ws.slice(1);b.ws=[b.ws[0]];renderBody(b);b.y-=24;b.vy=0;
+   let cx=b.x+b.w+14;
+   rest.forEach(i=>{const nb=makeBody([i]);renderBody(nb);nb.x=clamp(cx,0,w-nb.w);nb.y=b.y;cx+=nb.w+14;placeBody(nb)});
+   placeBody(b);wakeTok();if(reduced)settleTok();
+ }
+ function stepTok(dt){
+   const order=bodies.filter(b=>!(drag&&drag.on&&drag.b===b)).sort((a,b)=>(b.y+b.h)-(a.y+a.h));
+   let moving=false;
+   for(const b of order){
+     b.vy=Math.min(1900,b.vy+G*dt);
+     let limit=floorY();
+     for(const o of bodies){
+       if(o===b)continue;
+       if(b.x<o.x+o.w-2&&b.x+b.w>o.x+2&&o.y>=b.y+b.h-3)limit=Math.min(limit,o.y);
+     }
+     const maxY=limit-b.h;let ny=b.y+b.vy*dt;
+     if(ny>=maxY){ny=maxY;b.vy=b.vy>380?-b.vy*.22:0}
+     if(Math.abs(ny-b.y)>.05||Math.abs(b.vy)>1)moving=true;
+     b.y=ny;placeBody(b);
+   }
+   return moving;
+ }
+ function tokTick(now){
+   tokFrame=0;const dt=Math.min(.033,(now-tokLast)/1000||.016);tokLast=now;
+   const moving=stepTok(dt);
+   if(moving||(drag&&drag.on))tokFrame=requestAnimationFrame(tokTick);
+ }
+ function wakeTok(){if(reduced){settleTok();return}if(!tokFrame){tokLast=performance.now();tokFrame=requestAnimationFrame(tokTick)}}
+ function settleTok(){for(let i=0;i<600;i++){if(!stepTok(1/60))break}}
+ function dropToken(i,word){
+   const ex=bodies.find(b=>b.ws.includes(i));
+   if(ex){ex.vy=-950;wakeTok();return}
+   const b=makeBody([i]);renderBody(b);
+   const r=stage.getBoundingClientRect(),q=word.querySelector('.word').getBoundingClientRect();
+   b.x=clamp(q.left+q.width/2-r.left-b.w/2,6,w-b.w-6);b.y=-b.h-14;b.vy=0;placeBody(b);
+   wakeTok();
+   if(firstDrop){firstDrop=false;hint.textContent=isEn()?'Drag words together — they snap into one':'把字拖近，會像磁鐵一樣吸成一個詞';hint.classList.remove('gone');clearTimeout(hintTimer);hintTimer=setTimeout(()=>hint.classList.add('gone'),6000)}
+ }
+ function refreshTokens(){bodies.forEach(b=>{renderBody(b);b.x=clamp(b.x,0,Math.max(0,w-b.w))});wakeTok()}
+
+ const texts={zh:{title:'台灣議題本位藝術與教育平台',sub:'Taiwan Issue-Based Art and Education Platform',desc:'以議題為入口，收錄台灣社區藝術、社會參與式藝術、公共藝術與藝術教育的實踐案例資料庫，含案例、名詞解釋與教學方法。',enter:'進入平台',nav:['案例','議題','名詞解釋','教學方法'],hint:'移動探索・停留發現・長按擴張',hintDesk:'移動探索・停留發現・點擊字讓它落下',lang:'zh-Hant'},en:{title:'Taiwan Issue-Based Art and Education Platform',sub:'台灣議題本位藝術與教育平台',desc:'Explore community art, socially engaged art, public art and arts education in Taiwan through cases, issues, key terms and teaching methods.',enter:'Enter Platform',nav:['Cases','Issues','Glossary','Teaching Methods'],hint:'Move · Pause · Hold to expand',hintDesk:'Move · Pause · Click a word to drop it',lang:'en'}};
+ const langs=[...root.querySelectorAll('[data-language]')];
+ function setLanguage(lang){
+   if(started&&lang!==root.dataset.lang&&!reduced){
+     const overlay=document.createElement('canvas');overlay.className='transition-layer';overlay.width=base.width;overlay.height=base.height;overlay.getContext('2d').drawImage(base,0,0);stage.append(overlay);
+     const anim=overlay.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-in-out'});anim.onfinish=()=>overlay.remove();
+   }
+   panel.hidden=true;active=false;hoverWord=null;focusWord=null;focusAmount=0;trail=null;leaveAt=0;hold=null;pid=null;
+   const t=texts[lang];root.dataset.lang=lang;document.documentElement.lang=t.lang;document.title=lang==='en'?'Issue-based Art and Education in Taiwan | Cases, Glossary and Teaching Methods':'台灣議題本位藝術與教育平台｜議題藝術實踐案例、名詞與教學方法';langs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===lang)));root.querySelector('h2').textContent=t.title;root.querySelector('.subtitle').textContent=t.sub;root.querySelector('.layout p').textContent=t.desc;root.querySelector('.enter').textContent=t.enter;root.querySelectorAll('.nav-item').forEach((n,i)=>n.textContent=t.nav[i]);hint.textContent=(desktop()?t.hintDesk:t.hint);refreshTokens();started=false;resize();armDemo();
+ }
+ langs.forEach(btn=>btn.addEventListener('click',()=>{try{localStorage.setItem('iaLang',btn.dataset.language)}catch(e){}setLanguage(btn.dataset.language)}));
+ const ready=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+ let initLang='zh';try{if(localStorage.getItem('iaLang')==='en')initLang='en'}catch(e){}
+ setLanguage(initLang);new ResizeObserver(resize).observe(stage);ready.then(()=>{resize()});
 })();
 </script>
+</div>
+<noscript><p style="padding:2rem;color:#fff">台灣議題本位藝術與教育平台：<a style="color:#fff" href="/taiwan-issue-art-education/">進入平台</a>｜Issue-based Art and Education in Taiwan: <a style="color:#fff" href="/taiwan-issue-art-education/">Enter the platform</a></p></noscript>
 </body>
 </html>
