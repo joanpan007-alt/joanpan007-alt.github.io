@@ -86,27 +86,26 @@ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 #unified-seam-home .word-area:focus-visible{outline:3px solid #14302c;outline-offset:2px}
 
 /* ===== 英文橫式 ===== */
-#unified-seam-home[data-lang="en"] .layout{inset:0;height:100%;grid-template-columns:1fr repeat(4,minmax(0,110px)) 1fr;grid-template-rows:repeat(var(--count),minmax(0,1fr));align-items:center;justify-items:center;text-align:center}
-#unified-seam-home[data-lang="en"] .layout h2,#unified-seam-home[data-lang="en"] .subtitle,#unified-seam-home[data-lang="en"] .layout p,#unified-seam-home[data-lang="en"] .enter,#unified-seam-home[data-lang="en"] .nav-item,#unified-seam-home[data-lang="en"] .lang button,#unified-seam-home[data-lang="en"] .word span{writing-mode:horizontal-tb;text-orientation:mixed}
-#unified-seam-home[data-lang="en"] .brand{width:52px;height:52px}
-#unified-seam-home[data-lang="en"] h2{font:700 clamp(19px,3vw,28px)/var(--sw) "Helvetica Neue",Arial,sans-serif;letter-spacing:.005em;white-space:normal;max-width:92%;text-wrap:balance;align-self:start}
-#unified-seam-home[data-lang="en"] .subtitle{font-size:14px;letter-spacing:.13em;margin:0;line-height:var(--sw);font-weight:300}
-#unified-seam-home[data-lang="en"] p{width:min(84%,620px);height:auto;text-align:center;font:300 14px/var(--sw) "Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;align-self:start}
-#unified-seam-home[data-lang="en"] .enter{font:700 14px/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:.025em;min-height:42px;padding:12px 24px}
-#unified-seam-home[data-lang="en"] .nav-item{font:600 14px/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;white-space:normal;text-align:center;width:max-content;max-width:95%}
-#unified-seam-home[data-lang="en"] .lang button{min-height:32px;padding:7px 12px}
-#unified-seam-home[data-lang="en"] .word{flex-direction:row-reverse;align-items:center;gap:9px}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .layout{inset:0;height:100%;grid-template-columns:1fr repeat(4,minmax(0,110px)) 1fr;grid-template-rows:repeat(var(--count),minmax(0,1fr));align-items:center;justify-items:center;text-align:center}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .layout h2,#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .subtitle,#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .layout p,#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .enter,#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .nav-item,#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .lang button,#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .word span{writing-mode:horizontal-tb;text-orientation:mixed}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .brand{width:52px;height:52px}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) h2{font:700 clamp(19px,3vw,28px)/var(--sw) "Helvetica Neue",Arial,sans-serif;letter-spacing:.005em;white-space:normal;max-width:92%;text-wrap:balance;align-self:start}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .subtitle{font-size:14px;letter-spacing:.13em;margin:0;line-height:var(--sw);font-weight:300}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) p{width:min(84%,620px);height:auto;text-align:center;font:300 14px/var(--sw) "Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;align-self:start}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .enter{font:700 14px/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:.025em;min-height:42px;padding:12px 24px}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .nav-item{font:600 14px/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;white-space:normal;text-align:center;width:max-content;max-width:95%}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .lang button{min-height:32px;padding:7px 12px}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .word{flex-direction:row-reverse;align-items:center;gap:9px}
 #unified-seam-home[data-lang="en"] .large{--en:clamp(27px,4.8vw,53px);--zh:clamp(14px,1.8vw,20px)}
 #unified-seam-home[data-lang="en"] .small{--en:clamp(14px,2vw,20px);--zh:11px}
 #unified-seam-home[data-lang="en"] .word .en{font-weight:300;letter-spacing:.02em}
-#unified-seam-home[data-lang="en"] .word .zh{letter-spacing:.04em}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .word .zh{letter-spacing:.04em}
 #unified-seam-home[data-lang="en"] .word-area.large:nth-child(odd) .en,#unified-seam-home[data-lang="en"] .word-area.small:nth-child(even) .en{font-weight:700}
 @media(max-width:520px){
 #unified-seam-home .large{--zh:25px;--en:12px}
 #unified-seam-home .small{--zh:12px;--en:10px}
 #unified-seam-home .layout{top:144px}
-#unified-seam-home:not([data-lang="en"]) .brand{width:34px;height:34px;border-radius:8px}
-#unified-seam-home[data-lang="en"] .brand{width:48px;height:48px}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .brand{width:48px;height:48px}
 #unified-seam-home h2{font-size:19px}
 #unified-seam-home .subtitle{font-size:11px}
 #unified-seam-home p{font-size:12px;height:320px}
@@ -114,11 +113,11 @@ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 #unified-seam-home .enter{font-size:11px;min-width:25px;padding:12px 5px}
 #unified-seam-home[data-lang="en"] .large{--en:21px;--zh:12px}
 #unified-seam-home[data-lang="en"] .small{--en:12px;--zh:10px}
-#unified-seam-home[data-lang="en"] .word{gap:5px}
-#unified-seam-home[data-lang="en"] h2{font-size:19px}
-#unified-seam-home[data-lang="en"] .subtitle{font-size:12px}
-#unified-seam-home[data-lang="en"] p{font-size:12px;width:92%}
-#unified-seam-home[data-lang="en"] .nav-item{font-size:12px}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .word{gap:5px}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) h2{font-size:19px}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .subtitle{font-size:12px}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) p{font-size:12px;width:92%}
+#unified-seam-home:is([data-lang="en"],[data-lang="zh"]) .nav-item{font-size:12px}
 }
 
 /* ===== 優化版（data-opt=1）：只改字體、對比、提示，不改色塊與開縫機制 ===== */
@@ -141,6 +140,21 @@ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 #unified-seam-home[data-opt="1"] .hint.gone{opacity:0}
 #unified-seam-home[data-opt="1"] .explore-panel{border-radius:12px}
 
+
+/* ===== 中文橫式（與英文版同一套橫向排版） ===== */
+#unified-seam-home[data-lang="zh"] .word{flex-direction:row}
+#unified-seam-home[data-lang="zh"] .large{--zh:clamp(27px,4.8vw,53px);--en:clamp(13px,1.5vw,17px)}
+#unified-seam-home[data-lang="zh"] .small{--zh:clamp(14px,2vw,20px);--en:11px}
+#unified-seam-home[data-opt="1"][data-lang="zh"] .word .en{font-weight:400;letter-spacing:.03em}
+#unified-seam-home[data-opt="1"][data-lang="zh"] h2{letter-spacing:.08em}
+#unified-seam-home[data-opt="1"][data-lang="zh"] .subtitle{letter-spacing:.05em}
+#unified-seam-home[data-opt="1"][data-lang="zh"] p{font-size:15px;letter-spacing:.06em}
+#unified-seam-home[data-lang="zh"] .enter{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.1em}
+@media(max-width:520px){
+#unified-seam-home[data-lang="zh"] .large{--zh:22px;--en:11px}
+#unified-seam-home[data-lang="zh"] .small{--zh:13px;--en:10px}
+#unified-seam-home[data-opt="1"][data-lang="zh"] p{font-size:13px}
+}
 
 /* ===== 掉落的關鍵字 ===== */
 #unified-seam-home .toklayer{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
@@ -239,7 +253,7 @@ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
  function resize(){
    const box=stage.getBoundingClientRect();w=box.width;h=box.height;if(!w||!h)return;
    dpr=Math.min(devicePixelRatio||1,2);canvas.width=base.width=Math.round(w*dpr);canvas.height=base.height=Math.round(h*dpr);bg.setTransform(dpr,0,0,dpr,0,0);
-   horizontal=root.dataset.lang==='en';const cross=horizontal?h:w;count=Math.max(11,Math.round(cross/34));sw=cross/count;arrange();
+   horizontal=true;const cross=horizontal?h:w;count=Math.max(11,Math.round(cross/34));sw=cross/count;arrange();
    const tones=['#295953','#2c5d56','#2b5b55','#2e6058'];
    for(let i=0;i<count;i++){const edge=Math.round(i*sw*dpr)/dpr;bg.fillStyle=tones[i%4];const thickness=Math.round((i+1)*sw*dpr)/dpr-edge;if(horizontal)bg.fillRect(0,edge,w,thickness);else bg.fillRect(edge,0,thickness,h)}
    words.forEach(word=>{
