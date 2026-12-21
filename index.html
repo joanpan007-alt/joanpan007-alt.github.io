@@ -361,12 +361,22 @@ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
    word.addEventListener('focus',inspect);
    word.addEventListener('click',e=>{if(e.detail===0||hoverWord===word||e.pointerType==='touch'){inspect();if(desktop())dropToken(Number(word.dataset.dest),word);else showDestination(Number(word.dataset.dest))}});
  });
- /* 優化版：進站 1.6 秒沒有任何操作時，自動示範一次開縫，教訪客「這裡可以探索」 */
+ /* 進站 1.6 秒沒有任何操作時，自動示範：裂縫依序稍稍露出 台灣 → 議題本位 → 案例 → 名詞解釋 → 教學方法，教訪客「這裡可以探索」；一有操作就停 */
  function demo(){
    if(touched||root.dataset.opt!=='1'||reduced)return;
-   const b=stage.getBoundingClientRect(),q=words[2].querySelector('.word').getBoundingClientRect();
-   tx=q.left+q.width/2-b.left+(horizontal?-90:0);ty=q.top+q.height/2-b.top+(horizontal?0:70);nearFactor=.8;active=true;lastMove=performance.now();wake();
-   demoTimer=setTimeout(()=>{if(!touched)close()},1800);
+   const order=[0,1,5,6,7];let i=0;
+   const pick=d=>{const c=words.filter(w=>Number(w.dataset.dest)===d);return c.find(w=>w.classList.contains('large'))||c[0]};
+   const step=()=>{
+     if(touched)return;
+     if(i>=order.length){close();return}
+     const word=pick(order[i++]);if(!word){step();return}
+     const b=stage.getBoundingClientRect(),q=word.querySelector('.word').getBoundingClientRect(),cx=q.left+q.width/2,cy=q.top+q.height/2;
+     tx=cx-b.left;ty=cy-b.top;nearFactor=Math.min(.55,proximity(cx,cy));
+     if(!active){x=tx;y=ty;r=0}
+     active=true;leaveAt=0;hoverWord=null;lastMove=performance.now();wake();
+     demoTimer=setTimeout(step,1500);
+   };
+   step();
  }
  function armDemo(){clearTimeout(demoTimer);touched=false;hint.classList.remove('gone');demoTimer=setTimeout(demo,1600)}
 
